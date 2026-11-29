@@ -107,7 +107,7 @@ let sentimentChart = null;
         kanban.classList.remove('hidden');
         applyWorkspaceHeaderMode('kanban');
         const veil = document.getElementById('workspaceBgVeil');
-        if (veil) veil.className = "absolute inset-0 bg-white/10 transition-colors duration-500";
+        if (veil) veil.className = "absolute inset-0 bg-gradient-to-b from-[#0e1014]/50 via-[#0e1014]/20 to-[#0e1014]/55";
         if (typeof drawWorkspaceFrameOnCanvas === 'function') {
           drawWorkspaceFrameOnCanvas(Math.round(typeof workspaceCurrentFrameFloat !== 'undefined' ? workspaceCurrentFrameFloat : 0));
         }
@@ -117,7 +117,7 @@ let sentimentChart = null;
         callcenter.classList.remove('hidden');
         applyWorkspaceHeaderMode('callcenter');
         const veil = document.getElementById('workspaceBgVeil');
-        if (veil) veil.className = "absolute inset-0 bg-white/10 transition-colors duration-500";
+        if (veil) veil.className = "absolute inset-0 bg-gradient-to-b from-[#0e1014]/50 via-[#0e1014]/20 to-[#0e1014]/55";
         if (typeof drawWorkspaceFrameOnCanvas === 'function') {
           drawWorkspaceFrameOnCanvas(Math.round(typeof workspaceCurrentFrameFloat !== 'undefined' ? workspaceCurrentFrameFloat : 0));
         }
@@ -774,7 +774,7 @@ let sentimentChart = null;
       if (dot) dot.className = "w-2 h-2 rounded-full bg-slate-400";
       const badge = document.getElementById('callActiveBadge');
       if (badge) {
-        badge.className = "px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 font-bold text-[10px]";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-white/15 text-slate-200 border border-white/25 font-bold text-[10px]";
         badge.innerText = "Encerrada";
       }
     }
@@ -809,7 +809,7 @@ let sentimentChart = null;
 
       const badge = document.getElementById('callActiveBadge');
       if (badge) {
-        badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]";
+        badge.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-extrabold text-[10px]";
         badge.innerText = "Ligação Ativa";
       }
 
@@ -1161,7 +1161,7 @@ let sentimentChart = null;
 
         const badge = document.getElementById('callActiveBadge');
         if (badge) {
-          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-[10px]';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40 font-extrabold text-[10px]';
           badge.innerText = softphoneChannel === 'whatsapp' ? 'Ligação WhatsApp Ativa' : 'Ligação WebRTC Ativa';
         }
 
@@ -2242,17 +2242,17 @@ Responda APENAS com um objeto JSON válido:
 
         const cardsContainer = document.getElementById('colCards-1');
         const newCard = document.createElement('div');
-        newCard.className = "pipefy-card !bg-[#e5ebf4]/86 hover:!bg-[#f1f5fb]/94 backdrop-blur-md border border-white/80 rounded-xl p-3.5 cursor-pointer border-l-4 border-l-emerald-500";
+        newCard.className = "pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-emerald-400";
         newCard.onclick = () => openClientAttendance(name, company, phone, link, 'Mapeado via IA', painText);
         newCard.innerHTML = `
           <div class="flex justify-between items-start mb-2">
-            <span class="text-[10px] font-extrabold uppercase bg-emerald-500/12 text-emerald-800 px-2 py-0.5 rounded border border-emerald-500/25">${company}</span>
-            <span class="text-[10px] text-emerald-700 font-bold">Novo</span>
+            <span class="text-[10px] font-extrabold uppercase bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/40">${company}</span>
+            <span class="text-[10px] text-emerald-300 font-bold">Novo</span>
           </div>
-          <h4 class="font-extrabold text-xs text-slate-900">${name} — Criação de Site</h4>
-          <p class="text-[11px] text-slate-600 mt-1 line-clamp-2">${bio}</p>
-          <div class="mt-3 pt-2.5 border-t border-slate-200/80 flex justify-between items-center text-[11px]">
-            <span class="text-slate-500 truncate max-w-[120px]">${link}</span>
+          <h4 class="font-extrabold text-xs text-white">${name} — Criação de Site</h4>
+          <p class="text-[11px] text-slate-200 mt-1 line-clamp-2">${bio}</p>
+          <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+            <span class="text-slate-300 truncate max-w-[120px]">${link}</span>
             <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
               <i class="fa-solid fa-headset mr-1"></i> Fazer Atendimento &rarr;
             </span>
