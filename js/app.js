@@ -223,18 +223,18 @@ let sentimentChart = null;
 
       if (!header) return;
 
-      // Cabeçalho 100% unificado na cor da Página Inicial (#111318 Grafite Executivo Translúcido)
-      header.className = "h-18 py-3 bg-[#111318]/80 backdrop-blur-md text-slate-100 px-6 lg:px-10 flex items-center justify-between border-b border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)] shrink-0 select-none relative z-40 gap-4";
-      if (logoText) logoText.className = "alris-logo-font text-xl font-black text-white leading-none block";
-      if (logoSub) logoSub.className = "text-[9px] text-slate-400 font-bold tracking-[0.16em] uppercase mt-0.5";
+      // Cabeçalho 100% unificado na cor da Página Inicial (#111318 Grafite Executivo Translúcido — Responsivo Mobile & Desktop)
+      header.className = "py-2.5 lg:py-3 bg-[#111318]/85 backdrop-blur-md text-slate-100 px-3 sm:px-6 lg:px-10 flex items-center justify-between border-b border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)] shrink-0 select-none relative z-40 gap-2 lg:gap-4";
+      if (logoText) logoText.className = "alris-logo-font text-base sm:text-xl font-black text-white leading-none block";
+      if (logoSub) logoSub.className = "hidden sm:block text-[9px] text-slate-400 font-bold tracking-[0.16em] uppercase mt-0.5";
       if (divider) divider.className = "hidden md:block h-6 w-px bg-white/15";
-      if (profileBtn) profileBtn.className = "flex items-center gap-2 bg-white/10 hover:bg-white/20 pl-1.5 pr-3 py-1.5 rounded-xl border border-white/15 whitespace-nowrap";
+      if (profileBtn) profileBtn.className = "flex items-center gap-1.5 sm:gap-2 bg-white/10 hover:bg-white/20 pl-1.5 pr-2 sm:pr-3 py-1 sm:py-1.5 rounded-xl border border-white/15 whitespace-nowrap";
       if (userName) userName.className = "text-xs font-bold text-slate-100 hidden sm:inline";
       if (island) island.className = "flex items-center rounded-full border bg-white/10 border-white/15 text-slate-100 overflow-hidden";
 
       if (mode === 'callcenter') {
         if (teamPill) teamPill.className = "hidden";
-        if (backBtn) backBtn.className = "flex px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs items-center gap-2 border border-white/15";
+        if (backBtn) backBtn.className = "flex px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] sm:text-xs items-center gap-1.5 sm:gap-2 border border-white/15 whitespace-nowrap";
         if (searchBox) searchBox.classList.add('hidden');
         if (newTicketBtn) newTicketBtn.classList.add('hidden');
       } else {
@@ -252,6 +252,7 @@ let sentimentChart = null;
     }
 
     let isTelemetryExpanded = false;
+    let activeMobileCallTab = 'chat';
 
     function toggleTelemetryPanel(forceState) {
       isTelemetryExpanded = typeof forceState === 'boolean' ? forceState : !isTelemetryExpanded;
@@ -262,21 +263,104 @@ let sentimentChart = null;
 
       if (!wrap || !dock || !maxContent) return;
 
+      const mobileVis = activeMobileCallTab === 'telemetry' ? 'flex' : 'hidden lg:flex';
+
       if (isTelemetryExpanded) {
-        wrap.className = "w-full lg:w-[25%] shrink-0 flex flex-col overflow-hidden";
-        dock.classList.add('hidden');
-        maxContent.classList.remove('hidden', 'opacity-0', 'scale-95');
-        maxContent.classList.add('flex');
+        wrap.className = `${mobileVis} w-full lg:w-[25%] flex-1 lg:flex-none min-h-0 shrink-0 flex-col overflow-hidden`;
+        dock.className = "alris-glass-panel hidden rounded-2xl p-2.5 lg:flex-col items-center justify-between group cursor-pointer";
+        maxContent.className = "flex flex-1 min-h-0 flex-col gap-3 overflow-y-auto custom-scroll";
         if (expandHint) expandHint.classList.add('hidden');
         window.ALRISMotion?.animateTelemetryReveal(maxContent, true);
       } else {
-        wrap.className = "w-full lg:w-[60px] shrink-0 flex flex-col overflow-hidden";
-        maxContent.classList.remove('flex', 'opacity-100', 'scale-100');
-        maxContent.classList.add('hidden');
-        dock.classList.remove('hidden');
+        wrap.className = `${mobileVis} w-full lg:w-[60px] flex-1 lg:flex-none min-h-0 shrink-0 flex-col overflow-hidden`;
+        maxContent.className = "flex lg:hidden flex-1 min-h-0 flex-col gap-3 overflow-y-auto custom-scroll";
+        dock.className = "alris-glass-panel hidden lg:flex flex-1 rounded-2xl p-2.5 lg:flex-col items-center justify-between group cursor-pointer";
         if (expandHint) expandHint.classList.remove('hidden');
         window.ALRISMotion?.animateTelemetryReveal(dock, false);
       }
+    }
+
+    // Navegação Mobile Estilo Apple Segmented Control no Perfil do Lead (< lg)
+    function setMobileCallTab(tab) {
+      activeMobileCallTab = tab || 'chat';
+      const profileCol = document.getElementById('leadProfileColWrap');
+      const chatCol = document.getElementById('activeListeningCol');
+      const telCol = document.getElementById('telemetryColWrap');
+
+      const btnChat = document.getElementById('mobTabBtn-chat');
+      const btnProfile = document.getElementById('mobTabBtn-profile');
+      const btnTel = document.getElementById('mobTabBtn-telemetry');
+
+      const activeBtnCls = "py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white/20 text-white shadow-sm flex items-center justify-center gap-1.5";
+      const idleBtnCls = "py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-300 flex items-center justify-center gap-1.5";
+
+      if (btnChat) btnChat.className = tab === 'chat' ? activeBtnCls : idleBtnCls;
+      if (btnProfile) btnProfile.className = tab === 'profile' ? activeBtnCls : idleBtnCls;
+      if (btnTel) btnTel.className = tab === 'telemetry' ? activeBtnCls : idleBtnCls;
+
+      if (profileCol) {
+        profileCol.className = `${tab === 'profile' ? 'flex' : 'hidden lg:flex'} w-full lg:w-[24%] flex-1 lg:flex-none min-h-0 shrink-0 flex-col overflow-hidden`;
+      }
+      if (chatCol) {
+        chatCol.className = `${tab === 'chat' ? 'flex' : 'hidden lg:flex'} w-full flex-1 min-w-0 min-h-0 flex-col overflow-hidden`;
+      }
+      if (telCol) {
+        const desktopWidth = isTelemetryExpanded ? 'lg:w-[25%]' : 'lg:w-[60px]';
+        telCol.className = `${tab === 'telemetry' ? 'flex' : 'hidden lg:flex'} w-full ${desktopWidth} flex-1 lg:flex-none min-h-0 shrink-0 flex-col overflow-hidden`;
+      }
+
+      const targetEl = tab === 'profile' ? profileCol : (tab === 'telemetry' ? telCol : chatCol);
+      if (window.innerWidth < 1024 && targetEl) {
+        window.ALRISMotion?.animateTelemetryReveal(targetEl, true);
+      }
+    }
+
+    // Carrossel Mobile do Kanban: toque na pílula leva à coluna + swipe atualiza a pílula ativa
+    function scrollToKanbanStage(idx) {
+      const grid = document.getElementById('kanbanColumnsGrid');
+      if (!grid) return;
+      const col = grid.querySelector(`[data-kanban-col="${idx}"]`);
+      if (col) {
+        col.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      highlightMobileKanbanPill(idx);
+    }
+
+    function highlightMobileKanbanPill(activeIdx) {
+      const pills = document.querySelectorAll('.kanban-stage-pill');
+      pills.forEach((pill) => {
+        const idx = Number(pill.getAttribute('data-stage-pill'));
+        if (idx === activeIdx) {
+          pill.className = "kanban-stage-pill px-1.5 py-1.5 rounded-full text-[10px] font-extrabold bg-white/20 text-white border border-white/35 flex items-center justify-center gap-1 whitespace-nowrap";
+        } else {
+          pill.className = "kanban-stage-pill px-1.5 py-1.5 rounded-full text-[10px] font-bold bg-[#0d121c]/65 text-slate-300 border border-white/15 flex items-center justify-center gap-1 whitespace-nowrap";
+        }
+      });
+    }
+
+    let kanbanScrollRaf = null;
+    function syncMobileKanbanStagePill() {
+      if (window.innerWidth >= 768) return;
+      if (kanbanScrollRaf) return;
+      kanbanScrollRaf = requestAnimationFrame(() => {
+        kanbanScrollRaf = null;
+        const grid = document.getElementById('kanbanColumnsGrid');
+        if (!grid) return;
+        const cols = grid.querySelectorAll('[data-kanban-col]');
+        if (!cols.length) return;
+        const center = grid.scrollLeft + grid.clientWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        cols.forEach((col, i) => {
+          const colCenter = col.offsetLeft + col.offsetWidth / 2;
+          const dist = Math.abs(colCenter - center);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = i;
+          }
+        });
+        highlightMobileKanbanPill(closestIdx);
+      });
     }
 
     let selectedCheckoutPlanName = "Plano Pro Growth";
@@ -821,6 +905,13 @@ let sentimentChart = null;
       document.getElementById('liveCardInventory').innerText = inventory;
       document.getElementById('liveCardPain').innerText = `"${pain}"`;
       document.getElementById('liveAvatar').innerText = name.substring(0, 2).toUpperCase();
+      const mobAvatar = document.getElementById('mobileLeadAvatar');
+      const mobName = document.getElementById('mobileLeadName');
+      const mobComp = document.getElementById('mobileLeadCompany');
+      if (mobAvatar) mobAvatar.innerText = name.substring(0, 2).toUpperCase();
+      if (mobName) mobName.innerText = name;
+      if (mobComp) mobComp.innerText = company;
+
       const firstName = name.split(' ')[0];
       const lbl = document.getElementById('transcriptClientLabel');
       if (lbl) lbl.innerText = `Cliente (${firstName})`;
@@ -831,6 +922,7 @@ let sentimentChart = null;
         badge.innerText = "Ligação Ativa";
       }
 
+      setMobileCallTab('chat');
       goToView('callcenter');
     }
 
@@ -1821,8 +1913,8 @@ Responda APENAS com um objeto JSON válido:
         const isActive = idx === activeSuggestionIdx;
         const star = item.fromMemory ? '★ ' : '';
         const cls = isActive
-          ? 'px-2.5 py-1 rounded-full bg-sky-500 text-white font-extrabold text-[10px] shadow-sm'
-          : 'px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]';
+          ? 'shrink-0 px-2.5 py-1 rounded-full bg-sky-500 text-white font-extrabold text-[10px] shadow-sm'
+          : 'shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]';
         return `<button type="button" onclick="selectDynamicSuggestion(${idx})" class="${cls}">${idx + 1}. ${star}${item.label}</button>`;
       }).join('');
 
@@ -2273,23 +2365,27 @@ Responda APENAS com um objeto JSON válido:
         newCard.className = "pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-emerald-400";
         newCard.onclick = () => openClientAttendance(name, company, phone, link, 'Mapeado via IA', painText);
         newCard.innerHTML = `
-          <div class="flex justify-between items-start mb-2">
+          <div class="flex flex-wrap justify-between items-start gap-1.5 mb-2">
             <span class="text-[10px] font-extrabold uppercase bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/40">${company}</span>
             <span class="text-[10px] text-emerald-300 font-bold">Novo</span>
           </div>
-          <h4 class="font-extrabold text-xs text-white">${name} — Criação de Site</h4>
-          <p class="text-[11px] text-slate-200 mt-1 line-clamp-2">${bio}</p>
-          <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+          <h4 class="font-extrabold text-[13px] lg:text-xs text-white leading-snug">${name} — Criação de Site</h4>
+          <p class="text-xs lg:text-[11px] text-slate-200 mt-1 line-clamp-2 leading-relaxed">${bio}</p>
+          <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap justify-between items-center gap-2 text-[11px]">
             <span class="text-slate-300 truncate max-w-[120px]">${link}</span>
-            <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
-              <i class="fa-solid fa-headset mr-1"></i> Fazer Atendimento &rarr;
+            <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 lg:py-1 rounded-lg font-extrabold text-[11px] lg:text-[10px] shadow-sm transition">
+              <i class="fa-solid fa-headset mr-1"></i> Atender &rarr;
             </span>
           </div>
         `;
         cardsContainer.prepend(newCard);
         const countEl = document.getElementById('colCount-1');
+        const mobCountEl = document.getElementById('mobileColCount-1');
         if (countEl && cardsContainer) {
           countEl.innerText = cardsContainer.children.length;
+        }
+        if (mobCountEl && cardsContainer) {
+          mobCountEl.innerText = cardsContainer.children.length;
         }
 
         btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> Analisar com IA & Adicionar ao Kanban`;

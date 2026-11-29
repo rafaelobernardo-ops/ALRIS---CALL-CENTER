@@ -2,12 +2,12 @@
 <html lang="pt-BR" class="h-full scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ALRIS — Canal de Atendimento, Processos em Kanban & Copiloto IA</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="css/styles.css?v=20261128d">
+  <link rel="stylesheet" href="css/styles.css?v=20261129b">
 </head>
 <body class="h-full flex flex-col bg-[#0e1014] text-slate-100 antialiased selection:bg-white/20 selection:text-white">
 
@@ -651,13 +651,13 @@
       <div id="workspaceBgVeil" class="absolute inset-0 bg-gradient-to-b from-[#0e1014]/55 via-[#0e1014]/25 to-[#0e1014]/60"></div>
     </div>
     
-    <!-- Cabeçalho Único na Cor da Página Inicial (Grafite Executivo Translúcido #111318) -->
-    <header id="workspaceHeader" class="h-18 py-3 bg-[#111318]/80 backdrop-blur-md text-slate-100 px-6 lg:px-10 flex items-center justify-between border-b border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)] shrink-0 select-none relative z-40 gap-4">
+    <!-- Cabeçalho Único na Cor da Página Inicial (Grafite Executivo Translúcido #111318 — Responsivo Mobile & Desktop) -->
+    <header id="workspaceHeader" class="py-2.5 lg:py-3 bg-[#111318]/85 backdrop-blur-md text-slate-100 px-3 sm:px-6 lg:px-10 flex items-center justify-between border-b border-white/10 shadow-[0_6px_24px_rgba(0,0,0,0.35)] shrink-0 select-none relative z-40 gap-2 lg:gap-4">
       
       <!-- Esquerda: Logo Oficial ALRIS + Ação Contextual (Equipe no Kanban | Voltar ao Kanban no Atendimento) -->
-      <div class="flex items-center gap-4 shrink-0">
-        <div class="flex items-center gap-3 cursor-pointer group" onclick="goToView('kanban')" title="Ir para o Quadro Kanban">
-          <div id="workspaceLogoBox" class="w-10 h-10 rounded-2xl bg-[#181b22] border border-white/20 shadow-md flex items-center justify-center p-1.5 shrink-0">
+      <div class="flex items-center gap-2 sm:gap-3.5 shrink-0 min-w-0">
+        <div class="flex items-center gap-2 sm:gap-3 cursor-pointer group shrink-0" onclick="goToView('kanban')" title="Ir para o Quadro Kanban">
+          <div id="workspaceLogoBox" class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#181b22] border border-white/20 shadow-md flex items-center justify-center p-1.5 shrink-0">
             <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="alrisGradTop" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -671,8 +671,8 @@
             </svg>
           </div>
           <div>
-            <span id="workspaceLogoText" class="alris-logo-font text-xl font-black text-white leading-none block">ALR<span class="text-slate-400">I</span>S</span>
-            <p id="workspaceLogoSub" class="text-[9px] text-slate-400 font-bold tracking-[0.16em] uppercase mt-0.5">CANAL DE ATENDIMENTO</p>
+            <span id="workspaceLogoText" class="alris-logo-font text-base sm:text-xl font-black text-white leading-none block">ALR<span class="text-slate-400">I</span>S</span>
+            <p id="workspaceLogoSub" class="hidden sm:block text-[9px] text-slate-400 font-bold tracking-[0.16em] uppercase mt-0.5">CANAL DE ATENDIMENTO</p>
           </div>
         </div>
 
@@ -691,8 +691,8 @@
         </div>
 
         <!-- Contextual Esquerda 2 (Visível no Atendimento): Botão Voltar ao Kanban -->
-        <button id="headerBackKanbanBtn" onclick="goToView('kanban')" class="hidden px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs items-center gap-2 border border-white/15">
-          <i class="fa-solid fa-arrow-left text-[11px] text-slate-300"></i> Voltar ao Kanban
+        <button id="headerBackKanbanBtn" onclick="goToView('kanban')" class="hidden px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-[11px] sm:text-xs items-center gap-1.5 sm:gap-2 border border-white/15 whitespace-nowrap">
+          <i class="fa-solid fa-arrow-left text-[10px] sm:text-[11px] text-slate-300"></i> <span class="hidden sm:inline">Voltar ao </span>Kanban
         </button>
       </div>
 
@@ -741,15 +741,15 @@
       </div>
 
       <!-- Direita: Ação Principal Contextual + Perfil Unificado (Sem Botão Redundante de Telemetria!) -->
-      <div class="flex items-center gap-2.5 shrink-0 relative">
+      <div class="flex items-center gap-2 shrink-0 relative">
         <!-- Direita 1 (Kanban): "+ Novo Chamado" -->
-        <button id="headerNewTicketBtn" onclick="openNewTicketModal()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs shadow-md transition flex items-center gap-1.5 whitespace-nowrap">
-          <i class="fa-solid fa-plus text-[10px]"></i> Novo Chamado
+        <button id="headerNewTicketBtn" onclick="openNewTicketModal()" class="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-[11px] sm:text-xs shadow-md transition flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-plus text-[10px]"></i> <span class="hidden sm:inline">Novo Chamado</span><span class="sm:hidden">Novo</span>
         </button>
 
         <!-- Botão de Perfil Unificado -->
         <div class="relative flex items-center">
-          <button onclick="toggleProfileDropdown()" id="profileMenuBtn" class="flex items-center gap-2 bg-white/10 hover:bg-white/20 pl-1.5 pr-3 py-1.5 rounded-xl border border-white/15 whitespace-nowrap">
+          <button onclick="toggleProfileDropdown()" id="profileMenuBtn" class="flex items-center gap-1.5 sm:gap-2 bg-white/10 hover:bg-white/20 pl-1.5 pr-2 sm:pr-3 py-1 sm:py-1.5 rounded-xl border border-white/15 whitespace-nowrap">
             <span id="navAvatar" class="w-7 h-7 rounded-lg bg-slate-700 text-white font-extrabold text-[10px] flex items-center justify-center shadow-sm">RC</span>
             <span id="navUserName" class="text-xs font-bold text-slate-100 hidden sm:inline">Rafael (ADM)</span>
             <i class="fa-solid fa-chevron-down text-[9px] text-slate-400"></i>
@@ -795,15 +795,37 @@
     </header>
 
     <!-- ====================================================================== -->
-    <!-- ETAPA 3: PAINEL DE PROCESSOS (KANBAN) — VIDRO VITRIFICADO FUMÊ TRANSLÚCIDO -->
+    <!-- ETAPA 3: PAINEL DE PROCESSOS (KANBAN) — VIDRO VITRIFICADO + CARROSSEL MOBILE -->
     <!-- ====================================================================== -->
-    <div id="view-kanban" class="hidden flex-1 flex flex-col overflow-hidden bg-transparent text-white relative z-10">
+    <div id="view-kanban" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden bg-transparent text-white relative z-10">
 
-      <!-- Colunas do Kanban em Vidro Vitrificado Fumê (mesmo estilo translúcido do Perfil do Lead) -->
-      <div id="kanbanColumnsGrid" class="flex-1 px-6 lg:px-10 py-5 overflow-x-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 custom-scroll">
+      <!-- Barra Mobile (Busca + Seletor de Etapas por Toque — oculta no Desktop lg+) -->
+      <div class="lg:hidden px-3 sm:px-6 pt-2.5 pb-1 space-y-2 shrink-0">
+        <div class="flex items-center bg-[#0d121c]/75 backdrop-blur-md border border-white/18 rounded-xl px-3 py-2 text-white">
+          <i class="fa-solid fa-magnifying-glass text-slate-400 mr-2 text-xs"></i>
+          <input type="text" id="kanbanSearchInputMobile" oninput="filterKanbanCards(this.value)" placeholder="Buscar cliente no Kanban..." class="bg-transparent border-none focus:outline-none text-xs text-white placeholder-slate-400 w-full font-medium">
+        </div>
+        <div id="mobileKanbanStagePills" class="md:hidden grid grid-cols-4 gap-1 pb-0.5">
+          <button type="button" onclick="scrollToKanbanStage(0)" data-stage-pill="0" class="kanban-stage-pill px-1.5 py-1.5 rounded-full text-[10px] font-extrabold bg-white/20 text-white border border-white/35 flex items-center justify-center gap-1 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0"></span> Entrada <span id="mobileColCount-1" class="opacity-80">2</span>
+          </button>
+          <button type="button" onclick="scrollToKanbanStage(1)" data-stage-pill="1" class="kanban-stage-pill px-1.5 py-1.5 rounded-full text-[10px] font-bold bg-[#0d121c]/65 text-slate-300 border border-white/15 flex items-center justify-center gap-1 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 shrink-0"></span> Proposta <span class="opacity-75">1</span>
+          </button>
+          <button type="button" onclick="scrollToKanbanStage(2)" data-stage-pill="2" class="kanban-stage-pill px-1.5 py-1.5 rounded-full text-[10px] font-bold bg-[#0d121c]/65 text-slate-300 border border-white/15 flex items-center justify-center gap-1 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0"></span> Dev <span class="opacity-75">1</span>
+          </button>
+          <button type="button" onclick="scrollToKanbanStage(3)" data-stage-pill="3" class="kanban-stage-pill px-1.5 py-1.5 rounded-full text-[10px] font-bold bg-[#0d121c]/65 text-slate-300 border border-white/15 flex items-center justify-center gap-1 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span> Entregue <span class="opacity-75">1</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Colunas do Kanban: Carrossel Swipe Snap no Celular | Grade 2 cols no Tablet | Grade 4 cols no Desktop -->
+      <div id="kanbanColumnsGrid" onscroll="syncMobileKanbanStagePill()" class="flex-1 min-h-0 flex md:grid md:grid-cols-2 lg:grid-cols-4 overflow-x-auto md:overflow-x-visible md:overflow-y-auto lg:overflow-hidden snap-x snap-mandatory md:snap-none px-3 sm:px-6 lg:px-10 py-2.5 md:py-4 lg:py-5 pb-safe gap-3 md:gap-4 custom-scroll no-scrollbar">
 
         <!-- Coluna 1: Entrada & Triagem -->
-        <div class="alris-glass-panel flex flex-col rounded-2xl p-3.5 min-w-0">
+        <div data-kanban-col="0" class="alris-glass-panel w-[88vw] sm:w-[74vw] md:w-auto shrink-0 snap-center h-full flex flex-col rounded-2xl p-3.5 min-w-0">
           <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/20 font-extrabold text-xs text-white drop-shadow-sm shrink-0">
             <span class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.85)]"></span> 1. Entrada & Triagem
@@ -815,32 +837,32 @@
             
             <!-- Card 1: AutoMotors -->
             <div onclick="openClientAttendance('Eduardo Costa', 'AutoMotors Veículos', '5511987654321', '@automotors.veiculos', '48 Carros no Pátio', 'O site atual demora 7 segundos para carregar as fotos dos 48 carros e não tem filtro de parcelas no celular. Os 38k seguidores do Instagram chegam na página e desistem da compra.')" class="pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-sky-400">
-              <div class="flex justify-between items-start mb-2">
+              <div class="flex flex-wrap justify-between items-start gap-1.5 mb-2">
                 <span class="text-[10px] font-extrabold uppercase bg-sky-500/25 text-sky-200 px-2 py-0.5 rounded border border-sky-400/40">AutoMotors Veículos</span>
                 <span class="text-[10px] text-amber-300 font-bold"><i class="fa-solid fa-clock"></i> SLA: 1h</span>
               </div>
-              <h4 class="font-extrabold text-xs text-white">Eduardo Costa — Site de Estoque</h4>
-              <p class="text-[11px] text-slate-200 mt-1">Dor identificada: Lentidão de fotos no 4G e falta de filtro.</p>
-              <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+              <h4 class="font-extrabold text-[13px] lg:text-xs text-white leading-snug">Eduardo Costa — Site de Estoque</h4>
+              <p class="text-xs lg:text-[11px] text-slate-200 mt-1 leading-relaxed">Dor identificada: Lentidão de fotos no 4G e falta de filtro.</p>
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap justify-between items-center gap-2 text-[11px]">
                 <span class="text-slate-300">Resp: <strong class="text-white">Lucas Torres</strong></span>
-                <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
-                  <i class="fa-solid fa-headset mr-1"></i> Fazer Atendimento &rarr;
+                <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 lg:py-1 rounded-lg font-extrabold text-[11px] lg:text-[10px] shadow-sm transition">
+                  <i class="fa-solid fa-headset mr-1"></i> Atender &rarr;
                 </span>
               </div>
             </div>
 
             <!-- Card 2: Imobiliária Prime -->
             <div onclick="openClientAttendance('Roberto Almeida', 'Imobiliária Prime', '5511999887766', '@imobiliariaprime.sp', '120 Imóveis Alto Padrão', 'Lançamento de condomínio em 20 dias sem landing page dedicada. Os anúncios do Instagram estão jogando para o link geral e perdendo 60% dos leads.')" class="pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-teal-400">
-              <div class="flex justify-between items-start mb-2">
+              <div class="flex flex-wrap justify-between items-start gap-1.5 mb-2">
                 <span class="text-[10px] font-extrabold uppercase bg-teal-500/25 text-teal-200 px-2 py-0.5 rounded border border-teal-400/40">Imobiliária Prime</span>
                 <span class="text-[10px] text-emerald-300 font-bold">Novo Lead</span>
               </div>
-              <h4 class="font-extrabold text-xs text-white">Roberto Almeida — Landing Page</h4>
-              <p class="text-[11px] text-slate-200 mt-1">Dor identificada: Anúncios sem página de alta conversão.</p>
-              <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+              <h4 class="font-extrabold text-[13px] lg:text-xs text-white leading-snug">Roberto Almeida — Landing Page</h4>
+              <p class="text-xs lg:text-[11px] text-slate-200 mt-1 leading-relaxed">Dor identificada: Anúncios sem página de alta conversão.</p>
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap justify-between items-center gap-2 text-[11px]">
                 <span class="text-slate-300">Resp: <strong class="text-white">Rafael</strong></span>
-                <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
-                  <i class="fa-solid fa-headset mr-1"></i> Fazer Atendimento &rarr;
+                <span class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1.5 lg:py-1 rounded-lg font-extrabold text-[11px] lg:text-[10px] shadow-sm transition">
+                  <i class="fa-solid fa-headset mr-1"></i> Atender &rarr;
                 </span>
               </div>
             </div>
@@ -849,7 +871,7 @@
         </div>
 
         <!-- Coluna 2: Proposta & Briefing IA -->
-        <div class="alris-glass-panel flex flex-col rounded-2xl p-3.5 min-w-0">
+        <div data-kanban-col="1" class="alris-glass-panel w-[88vw] sm:w-[74vw] md:w-auto shrink-0 snap-center h-full flex flex-col rounded-2xl p-3.5 min-w-0">
           <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/20 font-extrabold text-xs text-white drop-shadow-sm shrink-0">
             <span class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.85)]"></span> 2. Proposta & Negociação
@@ -859,15 +881,15 @@
 
           <div class="space-y-3 flex-1 overflow-y-auto custom-scroll pr-1">
             <div onclick="openClientAttendance('Dra. Camila Rocha', 'Clínica OdontoViva', '5511977665544', '@odontoviva.clinica', '4 Consultórios', 'Pacientes reclamam que não conseguem agendar avaliação pelo celular e o botão de WhatsApp atual está quebrado.')" class="pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-indigo-400">
-              <div class="flex justify-between items-start mb-2">
+              <div class="flex flex-wrap justify-between items-start gap-1.5 mb-2">
                 <span class="text-[10px] font-extrabold uppercase bg-indigo-500/25 text-indigo-200 px-2 py-0.5 rounded border border-indigo-400/40">Clínica OdontoViva</span>
                 <span class="text-[10px] text-emerald-300 font-bold font-mono">R$ 4.200</span>
               </div>
-              <h4 class="font-extrabold text-xs text-white">Dra. Camila — Portal Odontológico</h4>
-              <p class="text-[11px] text-slate-200 mt-1">IA gerou escopo e roteiro de quebra de objeção.</p>
-              <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+              <h4 class="font-extrabold text-[13px] lg:text-xs text-white leading-snug">Dra. Camila — Portal Odontológico</h4>
+              <p class="text-xs lg:text-[11px] text-slate-200 mt-1 leading-relaxed">IA gerou escopo e roteiro de quebra de objeção.</p>
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap justify-between items-center gap-2 text-[11px]">
                 <span class="text-slate-300">Resp: <strong class="text-white">Mariana Alves</strong></span>
-                <span class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
+                <span class="bg-indigo-600 hover:bg-indigo-500 text-white px-2.5 py-1.5 lg:py-1 rounded-lg font-extrabold text-[11px] lg:text-[10px] shadow-sm transition">
                   <i class="fa-solid fa-headset mr-1"></i> Retomar Call &rarr;
                 </span>
               </div>
@@ -876,7 +898,7 @@
         </div>
 
         <!-- Coluna 3: Em Desenvolvimento -->
-        <div class="alris-glass-panel flex flex-col rounded-2xl p-3.5 min-w-0">
+        <div data-kanban-col="2" class="alris-glass-panel w-[88vw] sm:w-[74vw] md:w-auto shrink-0 snap-center h-full flex flex-col rounded-2xl p-3.5 min-w-0">
           <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/20 font-extrabold text-xs text-white drop-shadow-sm shrink-0">
             <span class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.85)]"></span> 3. Desenvolvimento
@@ -886,15 +908,15 @@
 
           <div class="space-y-3 flex-1 overflow-y-auto custom-scroll pr-1">
             <div onclick="openClientAttendance('Dr. Henrique Martins', 'Advocacia Martins', '5511966554433', '@advocaciamartins.sp', 'Portal Jurídico Trabalhista', 'Projeto em produção (85% concluído). Cliente solicitou alinhamento na chamada sobre o botão de plantão trabalhista no WhatsApp e validação final do layout mobile.')" class="pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-purple-400">
-              <div class="flex justify-between items-start mb-2">
+              <div class="flex flex-wrap justify-between items-start gap-1.5 mb-2">
                 <span class="text-[10px] font-extrabold uppercase bg-purple-500/25 text-purple-200 px-2 py-0.5 rounded border border-purple-400/40">Advocacia Martins</span>
                 <span class="text-[10px] text-purple-200 font-bold">85% Pronto</span>
               </div>
-              <h4 class="font-extrabold text-xs text-white">Dr. Henrique — Portal Jurídico</h4>
-              <p class="text-[11px] text-slate-200 mt-1">Contrato assinado. Carlos programando em Next.js.</p>
-              <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+              <h4 class="font-extrabold text-[13px] lg:text-xs text-white leading-snug">Dr. Henrique — Portal Jurídico</h4>
+              <p class="text-xs lg:text-[11px] text-slate-200 mt-1 leading-relaxed">Contrato assinado. Carlos programando em Next.js.</p>
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap justify-between items-center gap-2 text-[11px]">
                 <span class="text-slate-300">Dev: <strong class="text-white">Carlos Prado</strong></span>
-                <span class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
+                <span class="bg-purple-600 hover:bg-purple-500 text-white px-2.5 py-1.5 lg:py-1 rounded-lg font-extrabold text-[11px] lg:text-[10px] shadow-sm transition">
                   <i class="fa-solid fa-headset mr-1"></i> Abrir Conversa &rarr;
                 </span>
               </div>
@@ -903,7 +925,7 @@
         </div>
 
         <!-- Coluna 4: Homologado & Entregue -->
-        <div class="alris-glass-panel flex flex-col rounded-2xl p-3.5 min-w-0">
+        <div data-kanban-col="3" class="alris-glass-panel w-[88vw] sm:w-[74vw] md:w-auto shrink-0 snap-center h-full flex flex-col rounded-2xl p-3.5 min-w-0">
           <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-white/20 font-extrabold text-xs text-white drop-shadow-sm shrink-0">
             <span class="flex items-center gap-2">
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"></span> 4. Entregue (Go-Live)
@@ -913,16 +935,16 @@
 
           <div class="space-y-3 flex-1 overflow-y-auto custom-scroll pr-1">
             <div onclick="openClientAttendance('Chef Marcos Lima', 'Restaurante Sabor', '5511955443322', '@restaurantesabor.sp', 'Cardápio Digital & Reservas', 'Site 100% entregue com domínio apontado e SSL ativo. Atendimento focado em pós-venda, acompanhamento de reservas pelo WhatsApp e renovação de manutenção mensal.')" class="pipefy-card rounded-xl p-3.5 cursor-pointer border-l-4 border-l-emerald-400">
-              <div class="flex justify-between items-start mb-2">
+              <div class="flex flex-wrap justify-between items-start gap-1.5 mb-2">
                 <span class="text-[10px] font-extrabold uppercase bg-emerald-500/25 text-emerald-200 px-2 py-0.5 rounded border border-emerald-400/40">Restaurante Sabor</span>
                 <span class="text-[10px] text-emerald-300 font-bold"><i class="fa-solid fa-check"></i> No Ar (100%)</span>
               </div>
-              <h4 class="font-extrabold text-xs text-white">Chef Marcos — Cardápio Digital</h4>
-              <p class="text-[11px] text-slate-200 mt-1">Domínio apontado e SSL ativo com sucesso.</p>
-              <div class="mt-3 pt-2.5 border-t border-white/15 flex justify-between items-center text-[11px]">
+              <h4 class="font-extrabold text-[13px] lg:text-xs text-white leading-snug">Chef Marcos — Cardápio Digital</h4>
+              <p class="text-xs lg:text-[11px] text-slate-200 mt-1 leading-relaxed">Domínio apontado e SSL ativo com sucesso.</p>
+              <div class="mt-3 pt-2.5 border-t border-white/15 flex flex-wrap justify-between items-center gap-2 text-[11px]">
                 <span class="text-slate-300">Pós-Venda</span>
-                <span class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg font-extrabold text-[10px] shadow-sm transition">
-                  <i class="fa-solid fa-headset mr-1"></i> Abrir Pós-Venda &rarr;
+                <span class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1.5 lg:py-1 rounded-lg font-extrabold text-[11px] lg:text-[10px] shadow-sm transition">
+                  <i class="fa-solid fa-headset mr-1"></i> Pós-Venda &rarr;
                 </span>
               </div>
             </div>
@@ -933,17 +955,55 @@
     </div>
 
     <!-- ====================================================================== -->
-    <!-- ETAPA 4: ATENDIMENTO AO VIVO & IA (VIDRO VITRIFICADO + ALTO CONTRASTE) -->
+    <!-- ETAPA 4: ATENDIMENTO AO VIVO & IA (VIDRO VITRIFICADO + ABAS APPLE MOBILE) -->
     <!-- ====================================================================== -->
-    <div id="view-callcenter" class="hidden flex-1 flex flex-col overflow-hidden bg-transparent text-white relative z-10">
+    <div id="view-callcenter" class="hidden flex-1 min-h-0 flex flex-col overflow-hidden bg-transparent text-white relative z-10">
 
-      <!-- Layout Flexível: Perfil (24%) + Escuta Ativa (Expande p/ Direita) + Telemetria (Menu Compacto <-> Painel Compacto 25%) -->
-      <div class="flex-1 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden px-6 lg:px-10 py-5 gap-4">
+      <!-- Barra Compacta Mobile: Identidade do Lead + Ações Rápidas + Segmented Control (oculta no Desktop lg+) -->
+      <div class="lg:hidden px-3 sm:px-5 pt-2.5 pb-1.5 space-y-2 shrink-0">
+        <!-- Mini Cabeçalho do Lead + Botões Rápidos de Ligação -->
+        <div class="alris-glass-panel rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="mobileLeadAvatar" class="w-8 h-8 rounded-xl bg-white/15 border border-white/25 text-white font-black text-xs flex items-center justify-center shrink-0">ED</span>
+            <div class="min-w-0">
+              <p id="mobileLeadName" class="text-xs font-extrabold text-white truncate leading-tight">Eduardo Costa</p>
+              <p id="mobileLeadCompany" class="text-[10px] text-slate-300 font-semibold truncate">AutoMotors Veículos</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="startNormalPhoneCall()" title="Ligação VoIP" class="w-8 h-8 rounded-xl bg-sky-500/25 hover:bg-sky-500 text-sky-100 border border-sky-400/35 flex items-center justify-center">
+              <i class="fa-solid fa-phone text-xs"></i>
+            </button>
+            <button type="button" onclick="startWhatsAppCall()" title="WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-500/25 hover:bg-emerald-500 text-emerald-100 border border-emerald-400/35 flex items-center justify-center">
+              <i class="fa-brands fa-whatsapp text-sm"></i>
+            </button>
+            <button type="button" onclick="toggleRealMicrophone()" title="Microfone" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 flex items-center justify-center">
+              <i class="fa-solid fa-microphone text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Apple Segmented Control (3 Abas Mobile) -->
+        <div class="bg-[#0d121c]/80 backdrop-blur-md p-1 rounded-xl border border-white/15 grid grid-cols-3 gap-1">
+          <button type="button" id="mobTabBtn-chat" onclick="setMobileCallTab('chat')" class="py-1.5 px-2 rounded-lg text-[11px] font-extrabold bg-white/20 text-white shadow-sm flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-comments text-[10px] text-sky-300"></i> Conversa
+          </button>
+          <button type="button" id="mobTabBtn-profile" onclick="setMobileCallTab('profile')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-300 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-user text-[10px]"></i> Perfil
+          </button>
+          <button type="button" id="mobTabBtn-telemetry" onclick="setMobileCallTab('telemetry')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold text-slate-300 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-chart-line text-[10px] text-emerald-400"></i> Telemetria
+          </button>
+        </div>
+      </div>
+
+      <!-- Layout Flexível: 1 Aba por Vez no Celular (100% da Altura!) | 3 Colunas Simultâneas no Desktop (lg+) -->
+      <div class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-hidden px-3 sm:px-5 lg:px-10 pt-1 pb-safe lg:py-5 gap-3 lg:gap-4">
         
         <!-- ================================================================== -->
         <!-- COLUNA ESQUERDA: PERFIL DO LEAD & CONTEXTO (VIDRO VITRIFICADO)     -->
         <!-- ================================================================== -->
-        <div class="w-full lg:w-[24%] shrink-0 flex flex-col overflow-hidden">
+        <div id="leadProfileColWrap" class="hidden lg:flex w-full lg:w-[24%] flex-1 lg:flex-none min-h-0 shrink-0 flex-col overflow-hidden">
           <div class="alris-glass-panel flex-1 rounded-2xl p-4 text-xs flex flex-col justify-between overflow-y-auto custom-scroll">
             <div class="space-y-3.5">
               
@@ -1049,37 +1109,37 @@
         </div>
 
         <!-- ================================================================== -->
-        <!-- COLUNA CENTRAL: ESCUTA ATIVA & TRANSCRIÇÃO (VIDRO VITRIFICADO + MENSAGENS CLARAS) -->
+        <!-- COLUNA CENTRAL: ESCUTA ATIVA & TRANSCRIÇÃO (VIDRO VITRIFICADO + MOBILE FULL-HEIGHT) -->
         <!-- ================================================================== -->
-        <div id="activeListeningCol" class="w-full flex-1 min-w-0 flex flex-col overflow-hidden">
-          <div class="alris-glass-panel flex-1 rounded-2xl p-4 sm:p-5 flex flex-col justify-between text-xs overflow-hidden">
+        <div id="activeListeningCol" class="flex w-full flex-1 min-w-0 min-h-0 flex-col overflow-hidden">
+          <div class="alris-glass-panel flex-1 min-h-0 rounded-2xl p-3 sm:p-4 lg:p-5 flex flex-col justify-between text-xs overflow-hidden">
             
             <!-- Topo Interno da Transcrição -->
-            <div class="pb-3 border-b border-white/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
-              <div class="flex items-center gap-2.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse"></span>
-                <h2 class="font-extrabold text-white text-sm tracking-wide drop-shadow-sm">
-                  Escuta Ativa & Transcrição da Chamada
+            <div class="pb-2 sm:pb-3 border-b border-white/20 flex flex-wrap items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)] animate-pulse"></span>
+                <h2 class="font-extrabold text-white text-xs sm:text-sm tracking-wide drop-shadow-sm">
+                  Escuta Ativa & Transcrição
                 </h2>
               </div>
 
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-1.5 sm:gap-2">
                 <span id="listeningExpandHint" class="hidden xl:inline-block text-[10px] font-bold text-slate-100 bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full">
                   Modo Ampliado
                 </span>
-                <span id="listeningBadge" class="px-3 py-1 rounded-full bg-sky-500/25 text-sky-100 border border-sky-400/40 font-extrabold text-[10px] flex items-center gap-1.5 shadow-sm">
-                  <i class="fa-solid fa-sparkles text-sky-300"></i> Copiloto IA Ativo
+                <span id="listeningBadge" class="px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-sky-500/25 text-sky-100 border border-sky-400/40 font-extrabold text-[10px] flex items-center gap-1 shadow-sm">
+                  <i class="fa-solid fa-sparkles text-sky-300"></i> <span class="hidden sm:inline">Copiloto </span>IA Ativo
                 </span>
               </div>
             </div>
 
             <!-- Palco de Conversa em Vidro Fumê Profundo (Apple Design §12 — Hierarquia de Material Escuro) -->
-            <div id="transcriptBox" class="alris-apple-well flex-1 overflow-y-auto my-2.5 p-3.5 rounded-2xl space-y-3 custom-scroll min-h-[165px]">
+            <div id="transcriptBox" class="alris-apple-well flex-1 min-h-0 overflow-y-auto my-2 sm:my-2.5 p-2.5 sm:p-3.5 rounded-2xl space-y-2.5 sm:space-y-3 custom-scroll">
               
               <!-- Mensagem do Operador (Alinhada à Direita — Safira Translúcida Apple) -->
               <div class="flex flex-col items-end">
                 <span class="text-[10px] font-bold text-slate-300 mb-1">Operador (Sua Equipe)</span>
-                <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-sky-500/20 border border-sky-400/35 text-white font-medium leading-relaxed shadow-sm">
+                <div class="max-w-[90%] sm:max-w-[84%] px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl rounded-tr-sm bg-sky-500/20 border border-sky-400/35 text-white font-medium leading-relaxed shadow-sm">
                   "Analisamos o perfil da sua empresa e vimos um potencial enorme para aumentar os agendamentos e vendas pelo celular integrando direto com o WhatsApp..."
                 </div>
                 <span class="text-[9px] text-slate-400 mt-1 font-mono">03:45</span>
@@ -1088,7 +1148,7 @@
               <!-- Mensagem do Cliente (Alinhada à Esquerda — Grafite Vidrificado Suave) -->
               <div class="flex flex-col items-start">
                 <span class="text-[10px] font-bold text-slate-300 mb-1" id="transcriptClientLabel">Cliente (Eduardo)</span>
-                <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tl-sm bg-white/10 border border-white/15 text-slate-100 font-medium leading-relaxed shadow-sm">
+                <div class="max-w-[90%] sm:max-w-[84%] px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl rounded-tl-sm bg-white/10 border border-white/15 text-slate-100 font-medium leading-relaxed shadow-sm">
                   "Gostei da ideia, mas me passaram um orçamento de R$ 2.000 em outro lugar e achei o valor de R$ 4.500 um pouco pesado para fechar hoje."
                 </div>
                 <span class="text-[9px] text-slate-400 mt-1 font-mono">04:02</span>
@@ -1097,67 +1157,67 @@
             </div>
 
             <!-- CARD DE SUGESTÃO DA IA EM VIDRO ESCURO APPLE -->
-            <div id="aiSuggestionPanel" class="alris-apple-ai-card mb-2.5 rounded-2xl border-l-4 border-l-sky-400 p-3.5 space-y-2 shrink-0">
-              <div class="flex items-center justify-between gap-2">
-                <span id="aiAlertTitle" class="text-[11px] font-extrabold text-white uppercase tracking-wide flex items-center gap-1.5">
-                  <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i> SUGESTÃO DA IA: O QUE FALAR AGORA
+            <div id="aiSuggestionPanel" class="alris-apple-ai-card mb-2 sm:mb-2.5 rounded-2xl border-l-4 border-l-sky-400 p-2.5 sm:p-3.5 space-y-1.5 sm:space-y-2 shrink-0">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span id="aiAlertTitle" class="text-[10px] sm:text-[11px] font-extrabold text-white uppercase tracking-wide flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i> SUGESTÃO DA IA
                 </span>
                 <div class="flex items-center gap-1.5">
-                  <span id="aiAlertBadge" class="text-[10px] bg-amber-500/20 text-amber-200 border border-amber-400/35 px-2.5 py-0.5 rounded-md font-extrabold">
+                  <span id="aiAlertBadge" class="text-[9px] sm:text-[10px] bg-amber-500/20 text-amber-200 border border-amber-400/35 px-2 py-0.5 rounded-md font-extrabold">
                     Contorno de Preço
                   </span>
-                  <button type="button" onclick="openAccountSettingsModal('ai')" title="Configurar Memória Mental & Sugestões da IA" class="px-2 py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-slate-100 hover:text-white text-[10px] font-bold flex items-center gap-1">
-                    <i class="fa-solid fa-brain text-sky-400"></i> Memória IA
+                  <button type="button" onclick="openAccountSettingsModal('ai')" title="Configurar Memória Mental & Sugestões da IA" class="px-2 py-0.5 sm:py-1 rounded-lg bg-white/10 hover:bg-white/20 border border-white/20 text-slate-100 hover:text-white text-[9px] sm:text-[10px] font-bold flex items-center gap-1">
+                    <i class="fa-solid fa-brain text-sky-400"></i> <span class="hidden sm:inline">Memória </span>IA
                   </button>
                 </div>
               </div>
 
-              <p id="pitchLine" class="text-[11px] text-slate-100 leading-relaxed">
+              <p id="pitchLine" class="text-[11px] text-slate-100 leading-relaxed line-clamp-3 sm:line-clamp-none">
                 "Compreendo perfeitamente! A diferença é que um site barato demora 7 segundos para abrir e faz você perder clientes todo dia. Se o nosso site salvar <strong class="text-white">apenas UMA venda</strong> neste mês, ele já se pagou 5 vezes. Vamos fechar em <strong class="text-white">3x de R$ 1.500 sem juros</strong> para colocar no ar já na próxima semana?"
               </p>
 
-              <!-- Pílulas Dinâmicas (5+ Abordagens + Memória Mental Campeã) + Botão "Usar & Memorizar" -->
-              <div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
-                <div id="aiDynamicPills" class="flex flex-wrap items-center gap-1.5">
-                  <button type="button" onclick="selectDynamicSuggestion(0)" class="px-2.5 py-1 rounded-full bg-sky-500 text-white font-extrabold text-[10px] shadow-sm">
+              <!-- Pílulas Dinâmicas (Swipe 1 linha no celular | Wrap no desktop) + Botão "Usar & Memorizar" -->
+              <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-1.5 pt-0.5">
+                <div id="aiDynamicPills" class="flex flex-nowrap sm:flex-wrap overflow-x-auto no-scrollbar items-center gap-1.5 pb-0.5 sm:pb-0">
+                  <button type="button" onclick="selectDynamicSuggestion(0)" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500 text-white font-extrabold text-[10px] shadow-sm">
                     1. Parcelar 3x
                   </button>
-                  <button type="button" onclick="selectDynamicSuggestion(1)" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
+                  <button type="button" onclick="selectDynamicSuggestion(1)" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
                     2. Garantia Velocidade
                   </button>
-                  <button type="button" onclick="selectDynamicSuggestion(2)" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
+                  <button type="button" onclick="selectDynamicSuggestion(2)" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
                     3. Escopo Enxuto
                   </button>
-                  <button type="button" onclick="selectDynamicSuggestion(3)" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
+                  <button type="button" onclick="selectDynamicSuggestion(3)" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
                     4. Prova Social
                   </button>
-                  <button type="button" onclick="selectDynamicSuggestion(4)" class="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
+                  <button type="button" onclick="selectDynamicSuggestion(4)" class="shrink-0 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]">
                     5. Fechamento Direto
                   </button>
                 </div>
 
-                <button type="button" onclick="applyAiSuggestionToCall()" class="bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-[10px] px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1 shrink-0">
+                <button type="button" onclick="applyAiSuggestionToCall()" class="w-full sm:w-auto justify-center bg-sky-500 hover:bg-sky-400 text-white font-extrabold text-[10px] px-3 py-1.5 rounded-lg shadow-sm flex items-center gap-1 shrink-0">
                   Usar & Memorizar <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
                 </button>
               </div>
             </div>
 
             <!-- Barra Inferior Omnichannel em Vidro Escuro Apple -->
-            <form onsubmit="handleChatPadSubmit(event)" class="flex items-center gap-2 shrink-0">
-              <div id="chatPadInputWrap" class="alris-apple-well flex-1 flex items-center rounded-xl px-3.5 py-2.5 focus-within:border-sky-400/75 transition">
-                <i class="fa-solid fa-microphone text-slate-300 mr-2.5 text-xs cursor-pointer hover:text-sky-400" onclick="toggleRealMicrophone()" title="Falar no microfone"></i>
+            <form onsubmit="handleChatPadSubmit(event)" class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <div id="chatPadInputWrap" class="alris-apple-well flex-1 min-w-0 flex items-center rounded-xl px-2.5 sm:px-3.5 py-2 sm:py-2.5 focus-within:border-sky-400/75 transition">
+                <i class="fa-solid fa-microphone text-slate-300 mr-2 text-xs cursor-pointer hover:text-sky-400 shrink-0" onclick="toggleRealMicrophone()" title="Falar no microfone"></i>
                 <input 
                   type="text" 
                   id="customSpeechInput" 
-                  placeholder="Digite mensagem p/ enviar no WhatsApp ou fale p/ IA analisar..." 
-                  class="w-full bg-transparent text-xs text-white font-medium placeholder-slate-400 focus:outline-none"
+                  placeholder="Mensagem ou fala p/ IA..." 
+                  class="w-full bg-transparent text-xs text-white font-medium placeholder-slate-400 focus:outline-none min-w-0"
                 >
               </div>
-              <button type="button" onclick="sendDirectWhatsAppFromPad()" id="btnSendWhatsAppPad" title="Enviar mensagem direta no WhatsApp do cliente via API Meta" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition shrink-0 shadow-md flex items-center gap-1.5">
+              <button type="button" onclick="sendDirectWhatsAppFromPad()" id="btnSendWhatsAppPad" title="Enviar mensagem direta no WhatsApp do cliente via API Meta" class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs px-3 sm:px-3.5 py-2.5 rounded-xl transition shrink-0 shadow-md flex items-center gap-1.5">
                 <i class="fa-brands fa-whatsapp text-sm"></i> <span class="hidden sm:inline">WhatsApp</span>
               </button>
-              <button type="submit" id="btnAnalyzeSpeech" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition shrink-0 shadow-md">
-                Analisar IA
+              <button type="submit" id="btnAnalyzeSpeech" class="bg-sky-600 hover:bg-sky-500 text-white font-extrabold text-xs px-3 sm:px-3.5 py-2.5 rounded-xl transition shrink-0 shadow-md">
+                <span class="hidden sm:inline">Analisar </span>IA
               </button>
             </form>
 
@@ -1167,15 +1227,15 @@
         <!-- ================================================================== -->
         <!-- COLUNA DIREITA: TELEMETRIA & CONVERSÃO (VIDRO VITRIFICADO FUMÊ!)   -->
         <!-- ================================================================== -->
-        <div id="telemetryColWrap" class="w-full lg:w-[60px] shrink-0 flex flex-col overflow-hidden">
+        <div id="telemetryColWrap" class="hidden lg:flex w-full lg:w-[60px] flex-1 lg:flex-none min-h-0 shrink-0 flex-col overflow-hidden">
           
-          <!-- ESTADO 1: MENU COMPACTO MINIMIZADO EM VIDRO VITRIFICADO -->
+          <!-- ESTADO 1: MENU COMPACTO MINIMIZADO EM VIDRO VITRIFICADO (Desktop) -->
           <button
             type="button"
             id="telemetryMinimizedDock"
             onclick="toggleTelemetryPanel(true)"
             title="Clique para expandir Telemetria & Conversão"
-            class="alris-glass-panel flex-1 rounded-2xl p-2.5 flex lg:flex-col items-center justify-between group cursor-pointer"
+            class="alris-glass-panel hidden lg:flex flex-1 rounded-2xl p-2.5 lg:flex-col items-center justify-between group cursor-pointer"
           >
             <div class="flex lg:flex-col items-center gap-2">
               <span class="w-9 h-9 rounded-xl bg-white/15 border border-white/25 text-white flex items-center justify-center transition-all duration-300 shadow group-hover:scale-105">
@@ -1197,13 +1257,13 @@
             </div>
           </button>
 
-          <!-- ESTADO 2: PAINEL COMPACTO MAXIMIZADO EM VIDRO VITRIFICADO -->
-          <div id="telemetryMaximizedContent" class="hidden flex-col gap-3 overflow-y-auto custom-scroll">
+          <!-- ESTADO 2: PAINEL COMPACTO MAXIMIZADO EM VIDRO VITRIFICADO (Sempre visível na aba mobile Telemetria!) -->
+          <div id="telemetryMaximizedContent" class="flex lg:hidden flex-1 min-h-0 flex-col gap-3 overflow-y-auto custom-scroll">
             
             <!-- Card Único Integrado e Compacto de Telemetria & Sentimento -->
             <div class="alris-glass-panel rounded-2xl p-4 flex flex-col gap-3.5">
               
-              <!-- Cabeçalho c/ Botão Minimizar -->
+              <!-- Cabeçalho c/ Botão Minimizar (Desktop) -->
               <div class="flex items-center justify-between pb-2.5 border-b border-white/20">
                 <h2 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5 drop-shadow-sm">
                   <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span> Telemetria & Conversão
@@ -1212,7 +1272,7 @@
                   type="button"
                   onclick="toggleTelemetryPanel(false)"
                   title="Minimizar painel e ampliar conversa"
-                  class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/30 text-white border border-white/25 font-bold text-[10px] transition flex items-center gap-1"
+                  class="hidden lg:flex px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/30 text-white border border-white/25 font-bold text-[10px] transition items-center gap-1"
                 >
                   <i class="fa-solid fa-compress text-[9px]"></i> Minimizar
                 </button>
@@ -2076,8 +2136,8 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-  <script src="js/gsap-animations.js?v=20261128d"></script>
-  <script src="js/scroll-3d.js?v=20261128d"></script>
-  <script src="js/app.js?v=20261128d"></script>
+  <script src="js/gsap-animations.js?v=20261129b"></script>
+  <script src="js/scroll-3d.js?v=20261129b"></script>
+  <script src="js/app.js?v=20261129b"></script>
 </body>
 </html>
