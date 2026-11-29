@@ -12,11 +12,19 @@ let sentimentChart = null;
 
     function toggleProfileDropdown() {
       const drop = document.getElementById('profileDropdown');
-      if (drop) drop.classList.toggle('hidden');
+      if (drop) {
+        drop.classList.toggle('hidden');
+        if (!drop.classList.contains('hidden')) {
+          window.ALRISMotion?.animateProfileDropdown(drop);
+        }
+      }
     }
 
     function openTeamInviteModal() {
-      document.getElementById('teamInviteModal').classList.remove('hidden');
+      const modal = document.getElementById('teamInviteModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      window.ALRISMotion?.animateModalOpen(modal);
     }
 
     function closeTeamInviteModal() {
@@ -96,8 +104,10 @@ let sentimentChart = null;
       callcenter.classList.add('hidden');
 
       if (view === 'landing') {
+        window.ALRISMotion?.killInactiveTweens();
         landing.classList.remove('hidden');
       } else if (view === 'login') {
+        window.ALRISMotion?.killInactiveTweens();
         login.classList.remove('hidden');
         if (typeof drawLoginFrameOnCanvas === 'function') {
           drawLoginFrameOnCanvas(0);
@@ -112,6 +122,7 @@ let sentimentChart = null;
           drawWorkspaceFrameOnCanvas(Math.round(typeof workspaceCurrentFrameFloat !== 'undefined' ? workspaceCurrentFrameFloat : 0));
         }
         if (breadcrumb) breadcrumb.innerText = "Etapa Atual: Quadro Kanban de Processos";
+        window.ALRISMotion?.animateKanbanEnter();
       } else if (view === 'callcenter') {
         shell.classList.remove('hidden');
         callcenter.classList.remove('hidden');
@@ -122,11 +133,12 @@ let sentimentChart = null;
           drawWorkspaceFrameOnCanvas(Math.round(typeof workspaceCurrentFrameFloat !== 'undefined' ? workspaceCurrentFrameFloat : 0));
         }
         if (breadcrumb) breadcrumb.innerText = "Etapa Atual: Atendimento ao Vivo & Copiloto IA";
+        window.ALRISMotion?.animateCallCenterEnter();
         setTimeout(initSentimentChart, 50);
       }
     }
 
-    // Transição Ultra-Leve (~0.35s): apenas opacidade pura (sem blur, sem zoom, sem cascata pesada)
+    // Transição Ultra-Leve via GSAP Core (~0.34s GPU autoAlpha + strokeDashoffset, 0ms com prefers-reduced-motion)
     function playLoginToKanbanTransition(welcomeName) {
       const overlay = document.getElementById('loginTransitionOverlay');
       const ring = document.getElementById('loginTransitionRing');
@@ -145,6 +157,11 @@ let sentimentChart = null;
         stepText.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Abrindo Triagens...`;
       }
 
+      if (window.ALRISMotion && typeof window.ALRISMotion.animateLoginTransition === 'function') {
+        window.ALRISMotion.animateLoginTransition(overlay, ring, () => goToView('kanban'));
+        return;
+      }
+
       if (ring) {
         ring.style.transition = 'none';
         ring.style.strokeDashoffset = '220';
@@ -160,7 +177,6 @@ let sentimentChart = null;
         }
       });
 
-      // Abre as triagens imediatamente após 260ms, com fade-out rápido de 130ms
       setTimeout(() => {
         goToView('kanban');
         overlay.classList.remove('opacity-100');
@@ -252,12 +268,14 @@ let sentimentChart = null;
         maxContent.classList.remove('hidden', 'opacity-0', 'scale-95');
         maxContent.classList.add('flex');
         if (expandHint) expandHint.classList.add('hidden');
+        window.ALRISMotion?.animateTelemetryReveal(maxContent, true);
       } else {
         wrap.className = "w-full lg:w-[60px] shrink-0 flex flex-col overflow-hidden";
         maxContent.classList.remove('flex', 'opacity-100', 'scale-100');
         maxContent.classList.add('hidden');
         dock.classList.remove('hidden');
         if (expandHint) expandHint.classList.remove('hidden');
+        window.ALRISMotion?.animateTelemetryReveal(dock, false);
       }
     }
 
@@ -1482,7 +1500,10 @@ let sentimentChart = null;
     }
 
     function openUpgradeModal() {
-      document.getElementById('upgradeModal').classList.remove('hidden');
+      const modal = document.getElementById('upgradeModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      window.ALRISMotion?.animateModalOpen(modal);
     }
 
     function closeUpgradeModal() {
@@ -1542,7 +1563,10 @@ let sentimentChart = null;
     function openApiModal() {
       const savedKey = localStorage.getItem('APEX_GEMINI_KEY') || '';
       document.getElementById('geminiApiKeyInput').value = savedKey;
-      document.getElementById('apiModal').classList.remove('hidden');
+      const modal = document.getElementById('apiModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      window.ALRISMotion?.animateModalOpen(modal);
     }
 
     function closeApiModal() {
@@ -1859,6 +1883,7 @@ Responda APENAS com um objeto JSON válido:
       const modal = document.getElementById('accountSettingsModal');
       if (!modal) return;
       modal.classList.remove('hidden');
+      window.ALRISMotion?.animateModalOpen(modal);
       const settings = getAiSettings();
       const countSel = document.getElementById('aiSuggestCountSelect');
       const toneSel = document.getElementById('aiToneSelect');
@@ -2219,7 +2244,10 @@ Responda APENAS com um objeto JSON válido:
     }
 
     function openNewTicketModal() {
-      document.getElementById('newTicketModal').classList.remove('hidden');
+      const modal = document.getElementById('newTicketModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      window.ALRISMotion?.animateModalOpen(modal);
     }
 
     function closeNewTicketModal() {
@@ -2267,6 +2295,7 @@ Responda APENAS com um objeto JSON válido:
         btn.innerHTML = `<i class="fa-solid fa-sparkles"></i> Analisar com IA & Adicionar ao Kanban`;
         closeNewTicketModal();
         goToView('kanban');
+        window.ALRISMotion?.animateNewCard(newCard);
       }, 600);
     }
 
