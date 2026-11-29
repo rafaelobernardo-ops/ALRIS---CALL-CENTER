@@ -1468,10 +1468,10 @@ let sentimentChart = null;
         const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
         box.innerHTML += `
           <div class="flex flex-col items-end">
-            <span class="text-[10px] font-bold ${isError ? 'text-amber-600' : 'text-emerald-700'} mb-1">
+            <span class="text-[10px] font-bold ${isError ? 'text-amber-300' : 'text-emerald-300'} mb-1">
               <i class="fa-brands fa-whatsapp mr-1"></i> ${statusTag}
             </span>
-            <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tr-sm ${isError ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-emerald-50 border-emerald-200 text-slate-800'} border font-medium leading-relaxed shadow-sm">
+            <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tr-sm ${isError ? 'bg-amber-500/20 border-amber-400/35 text-amber-100' : 'bg-emerald-500/20 border-emerald-400/35 text-white'} border font-medium leading-relaxed shadow-sm">
               ${safeText}
             </div>
             <span class="text-[9px] text-slate-400 mt-1 font-mono">${nowStr} • +${phone}</span>
@@ -1673,8 +1673,8 @@ Responda APENAS com um objeto JSON válido:
       const clientName = document.getElementById('liveCardName').innerText.split(' ')[0];
       box.innerHTML += `
         <div class="flex flex-col items-start">
-          <span class="text-[10px] font-bold text-slate-600 mb-1">Cliente (${clientName})</span>
-          <div class="max-w-[90%] p-3.5 rounded-2xl rounded-tl-sm bg-white border border-slate-200 text-slate-800 leading-relaxed shadow-sm">
+          <span class="text-[10px] font-bold text-slate-300 mb-1">Cliente (${clientName})</span>
+          <div class="max-w-[90%] p-3.5 rounded-2xl rounded-tl-sm bg-white/10 border border-white/15 text-slate-100 leading-relaxed shadow-sm">
             "${speech}"
           </div>
           <span class="text-[10px] text-slate-400 mt-1 font-mono">Agora</span>
@@ -1751,19 +1751,19 @@ Responda APENAS com um objeto JSON válido:
       const b1 = document.getElementById('btnPitch1');
       const b2 = document.getElementById('btnPitch2');
       const b3 = document.getElementById('btnPitch3');
-      const activeCls = "px-2.5 py-1 rounded-full bg-sky-600 text-white font-extrabold text-[10px] shadow-sm transition";
-      const idleCls = "px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 font-semibold text-[10px] transition";
+      const activeCls = "px-2.5 py-1 rounded-full bg-sky-500 text-white font-extrabold text-[10px] shadow-sm transition";
+      const idleCls = "px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px] transition";
 
       if (b1) b1.className = mode === 'parcelado' ? activeCls : idleCls;
       if (b2) b2.className = mode === 'garantia' ? activeCls : idleCls;
       if (b3) b3.className = mode === 'mvp' ? activeCls : idleCls;
 
       if (mode === 'parcelado') {
-        pitch.innerHTML = `"Compreendo perfeitamente! A diferença é que um site barato demora 7 segundos para abrir e faz você perder clientes todo dia. Se o nosso site salvar <strong class="text-slate-900">apenas UMA venda</strong> neste mês, ele já se pagou 5 vezes. Vamos fechar em <strong class="text-slate-900">3x de R$ 1.500 sem juros</strong> para colocar no ar já na próxima semana?"`;
+        pitch.innerHTML = `"Compreendo perfeitamente! A diferença é que um site barato demora 7 segundos para abrir e faz você perder clientes todo dia. Se o nosso site salvar <strong class="text-white">apenas UMA venda</strong> neste mês, ele já se pagou 5 vezes. Vamos fechar em <strong class="text-white">3x de R$ 1.500 sem juros</strong> para colocar no ar já na próxima semana?"`;
       } else if (mode === 'garantia') {
-        pitch.innerHTML = `"Colocamos em contrato a garantia de <strong class="text-slate-900">nota acima de 95 no Google PageSpeed</strong>. Seu site vai abrir em menos de 1 segundo no 4G de qualquer cliente."`;
+        pitch.innerHTML = `"Colocamos em contrato a garantia de <strong class="text-white">nota acima de 95 no Google PageSpeed</strong>. Seu site vai abrir em menos de 1 segundo no 4G de qualquer cliente."`;
       } else if (mode === 'mvp') {
-        pitch.innerHTML = `"Se preferir começar mais enxuto, lançamos a <strong class="text-slate-900">Versão Essencial + Botão WhatsApp por R$ 3.200</strong> em 7 dias úteis!"`;
+        pitch.innerHTML = `"Se preferir começar mais enxuto, lançamos a <strong class="text-white">Versão Essencial + Botão WhatsApp por R$ 3.200</strong> em 7 dias úteis!"`;
       }
     }
 
@@ -1821,8 +1821,8 @@ Responda APENAS com um objeto JSON válido:
         const isActive = idx === activeSuggestionIdx;
         const star = item.fromMemory ? '★ ' : '';
         const cls = isActive
-          ? 'px-2.5 py-1 rounded-full bg-sky-600 text-white font-extrabold text-[10px] shadow-sm'
-          : 'px-2.5 py-1 rounded-full bg-white hover:bg-sky-50 text-slate-700 border border-slate-200 font-semibold text-[10px]';
+          ? 'px-2.5 py-1 rounded-full bg-sky-500 text-white font-extrabold text-[10px] shadow-sm'
+          : 'px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 border border-white/15 font-semibold text-[10px]';
         return `<button type="button" onclick="selectDynamicSuggestion(${idx})" class="${cls}">${idx + 1}. ${star}${item.label}</button>`;
       }).join('');
 
@@ -2149,8 +2149,8 @@ Responda APENAS com um objeto JSON válido:
       const box = document.getElementById('transcriptBox');
       box.innerHTML += `
         <div class="flex flex-col items-end">
-          <span class="text-[10px] font-bold text-slate-500 mb-1">Operador (Sua Equipe)</span>
-          <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-[#e6f0ff] border border-sky-200/90 text-slate-800 font-medium leading-relaxed shadow-sm">
+          <span class="text-[10px] font-bold text-slate-300 mb-1">Operador (Sua Equipe)</span>
+          <div class="max-w-[84%] px-4 py-2.5 rounded-2xl rounded-tr-sm bg-sky-500/20 border border-sky-400/35 text-white font-medium leading-relaxed shadow-sm">
             ${pitchText}
           </div>
           <span class="text-[9px] text-slate-400 mt-1 font-mono">Agora</span>
@@ -2217,27 +2217,27 @@ Responda APENAS com um objeto JSON válido:
       }
 
       if (score < 45) {
-        if (num) num.className = "absolute text-sm font-extrabold text-rose-600";
-        if (status) status.className = "inline-block mt-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-rose-500/15 text-rose-800 border border-rose-500/30";
+        if (num) num.className = "absolute text-sm font-extrabold text-rose-400";
+        if (status) status.className = "inline-block mt-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-rose-500/20 text-rose-200 border border-rose-400/35";
         if (score3d) score3d.innerText = `${score}% Risco`;
         if (trendBadge) {
-          trendBadge.className = "text-[9px] text-rose-800 font-extrabold flex items-center gap-1 bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-500/30";
+          trendBadge.className = "text-[9px] text-rose-200 font-extrabold flex items-center gap-1 bg-rose-500/20 px-2 py-0.5 rounded-full border border-rose-400/35";
           trendBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-down text-[8px]"></i> Em Queda`;
         }
       } else if (score < 75) {
-        if (num) num.className = "absolute text-sm font-extrabold text-[#0e1014]";
-        if (status) status.className = "inline-block mt-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-amber-500/15 text-amber-900 border border-amber-500/30";
+        if (num) num.className = "absolute text-sm font-extrabold text-white";
+        if (status) status.className = "inline-block mt-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-amber-500/20 text-amber-200 border border-amber-400/35";
         if (score3d) score3d.innerText = `${score}% Atenção`;
         if (trendBadge) {
-          trendBadge.className = "text-[9px] text-amber-900 font-extrabold flex items-center gap-1 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30";
+          trendBadge.className = "text-[9px] text-amber-200 font-extrabold flex items-center gap-1 bg-amber-500/20 px-2 py-0.5 rounded-full border border-amber-400/35";
           trendBadge.innerHTML = `<i class="fa-solid fa-scale-balanced text-[8px]"></i> Negociando`;
         }
       } else {
-        if (num) num.className = "absolute text-sm font-extrabold text-emerald-700";
-        if (status) status.className = "inline-block mt-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-emerald-500/15 text-emerald-800 border border-emerald-500/30";
+        if (num) num.className = "absolute text-sm font-extrabold text-emerald-300";
+        if (status) status.className = "inline-block mt-1 px-2 py-0.5 rounded-md text-[9px] font-extrabold uppercase bg-emerald-500/20 text-emerald-200 border border-emerald-400/35";
         if (score3d) score3d.innerText = `${score}% Positivo`;
         if (trendBadge) {
-          trendBadge.className = "text-[9px] text-emerald-800 font-extrabold flex items-center gap-1 bg-emerald-500/15 px-2 py-0.5 rounded-full border border-emerald-500/30";
+          trendBadge.className = "text-[9px] text-emerald-200 font-extrabold flex items-center gap-1 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-400/35";
           trendBadge.innerHTML = `<i class="fa-solid fa-arrow-trend-up text-[8px]"></i> Recuperando`;
         }
       }
